@@ -1,6 +1,7 @@
 name: Bug Report
 description: Report something that is not working correctly.
 title: "[Bug]: "
+type: bug
 labels: ["bug"]
 body:
   - type: markdown

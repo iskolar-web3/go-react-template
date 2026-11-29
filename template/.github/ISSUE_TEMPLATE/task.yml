@@ -1,6 +1,7 @@
 name: Task
 description: Create a specific development or maintenance task.
 title: "[Task]: "
+type: task
 labels: ["task"]
 body:
   - type: markdown
