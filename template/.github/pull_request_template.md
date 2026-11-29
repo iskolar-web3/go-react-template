@@ -17,12 +17,6 @@
 
 Closes #
 
-## Changes
-
-<!-- Summarize the important changes. -->
-
--
-
 ## Testing
 
 <!-- If applicable, explain how you tested these changes. -->
