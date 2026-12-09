@@ -28,9 +28,21 @@ run = [
 description = "Run server and web tests"
 usage = 'flag "-v --verbose" help="Enable verbose output"'
 run = [
-  "cd server && go test ./... ${usage_verbose:+-v}",
-  "cd web && pnpm test ${usage_verbose:+--reporter=verbose}",
+  "mise run test:server ${usage_verbose:+-v}",
+  "mise run test:web ${usage_verbose:+-v}",
 ]
+
+[tasks."test:server"]
+description = "Run server tests"
+usage = 'flag "-v --verbose" help="Enable verbose output"'
+dir = "server"
+run = "go test ./... ${usage_verbose:+-v}"
+
+[tasks."test:web"]
+description = "Run web tests"
+usage = 'flag "-v --verbose" help="Enable verbose output"'
+dir = "web"
+run = "pnpm test ${usage_verbose:+--reporter=verbose}"
 
 [tasks.security]
 description = "Run all security checks"
