@@ -41,11 +41,7 @@ mise run deps         # go mod download + pnpm install
 mise run dev          # Postgres + server + web
 mise run lint         # golangci-lint, oxlint, typecheck
 mise run format
-```
-
-```sh
-cd server && go test ./...
-cd web && pnpm typecheck
+mise run test
 ```
 
 **Ask before changing:** `mise.toml`, `lefthook.yml`, `server/docker-compose.yml`, applied migrations in
