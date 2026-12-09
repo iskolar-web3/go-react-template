@@ -1,0 +1,20 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [{ "type": "command", "command": "mise run format >&2 || true" }]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "in=$(cat); mise run lint >&2 </dev/null || { echo \"$in\" | grep -q '\"stop_hook_active\": *true' && exit 0; exit 2; }"
+          }
+        ]
+      }
+    ]
+  }
+}
