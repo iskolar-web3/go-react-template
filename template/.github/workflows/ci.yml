@@ -61,6 +61,7 @@ jobs:
       - run: pnpm fmt:check
       - run: pnpm build
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm audit --audit-level=high --prod
 
   migration-order:
