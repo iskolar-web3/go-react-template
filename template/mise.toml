@@ -90,6 +90,12 @@ description = "Start Postgres and wait until healthy"
 dir = "server"
 run = "docker compose up -d --wait postgres"
 
+[tasks."db:migration"]
+description = "Create a new SQL migration"
+usage = 'arg "<name>" help="Migration name, e.g. add_users"'
+dir = "server"
+run = 'goose -dir migrations create "${usage_name?}" sql'
+
 [tasks."db:stop"]
 description = "Stop Postgres (data kept)"
 dir = "server"
