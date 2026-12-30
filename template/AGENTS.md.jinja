@@ -32,7 +32,17 @@ Check every library or API against the official docs for the **pinned** version 
 not write an API from memory. Pins live in `mise.toml`, `server/go.mod`, `web/package.json` and
 `server/docker-compose.yml`. A version bump that changes APIs is a core-library change (§1).
 
-## 4. Commands
+## 4. Database naming
+
+Applies to new migrations in `server/migrations/`. Always create them with `mise run db:migration <name>`,
+never by hand.
+
+- Table names are `snake_case` and singular (`invoice`, `order_item`). Exception: `users`, because `user` is
+  reserved in Postgres.
+- Primary keys are `<singular_name>_id` (`invoice_id`, `user_id` for `users`).
+- Foreign keys reuse the referenced key's name (`invoice.user_id`).
+
+## 5. Commands
 
 ```sh
 cp server/.env.example server/.env && cp web/.env.example web/.env
@@ -47,7 +57,7 @@ mise run test
 **Ask before changing:** `mise.toml`, `lefthook.yml`, `server/docker-compose.yml`, applied migrations in
 `server/migrations/`, and any Accepted ADR.
 
-## 5. Issue and PR Guidelines
+## 6. Issue and PR Guidelines
 
 - Never create an issue.
 - Never create a PR.
