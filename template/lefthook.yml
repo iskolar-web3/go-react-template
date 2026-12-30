@@ -4,6 +4,8 @@ assert_lefthook_installed: true
 
 pre-commit:
   jobs:
+    - name: secrets
+      run: mise exec -- gitleaks git --pre-commit --staged --redact --no-banner
     - name: golangci-lint
       root: server/
       glob: "*.go"
